@@ -51,18 +51,9 @@ def apply_style():
                 range-units=single,
                 group-separator={,}
             }
-            \DeclareSIUnit{\au}{a.u.}
-            \DeclareSIUnit{\atom}{atom}
+            \DeclareSIUnit{\angstrom}{\text{Å}}
             \DeclareSIUnit{\hartree}{\ensuremath{\mathit{E}_{\mathrm{h}}}}
             \DeclareSIUnit{\bohr}{\ensuremath{\mathit{a}_0}}
-            \DeclareSIUnit{\angstrom}{\text{Å}}
-            \DeclareSIUnit{\molar}{M}
             \DeclareSIUnit{\gforce}{\ensuremath{\mathit{g}}}
-            \DeclareSIUnit{\USD}{USD}
-            \newcommand{\Vthree}{\ce{V^{III}}}
-            \newcommand{\Vfour}{\ce{V^{IV}}}
-            \newcommand{\Vfive}{\ce{V^{V}}}
-            \newcommand{\ZnSO}{\qty{2}{\molar}~\ce{ZnSO4}}
-            \newcommand{\ZnOTf}{\qty{2}{\molar}~\ce{Zn(OTf)2}}
         ''',
     })
