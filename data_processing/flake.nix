@@ -2,36 +2,54 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
   };
-  outputs = { 
-    self, nixpkgs 
+  outputs = {
+    self,
+    nixpkgs,
   }:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
       pythonEnv = (
         pkgs.python312.override {
-          packageOverrides = self: super: {
-            #lmfitxps
-            lmfitxps = self.buildPythonPackage {
+          packageOverrides = final: prev: {
+            lmfitxps = final.buildPythonPackage rec {
               pname = "lmfitxps";
               version = "4.2.0";
+              pyproject = true;
               src = pkgs.fetchFromGitHub {
                 owner = "Julian-Hochhaus";
                 repo = "lmfitxps";
-                rev = "4.2.0";
-                sha256 = "sha256-SWtIbqZLTqFzAsizbrE00L11/SxRMKMQhTvyIJ26TRk=";
+                tag = version;
+                hash = "sha256-SWtIbqZLTqFzAsizbrE00L11/SxRMKMQhTvyIJ26TRk=";
               };
-              pyproject = true;
-              build-system = [ self.setuptools self.wheel ];
-              propagatedBuildInputs = [ self.scipy self.numpy self.lmfit ];
+              build-system = [
+                final.setuptools
+                final.wheel
+              ];
+              dependencies = [
+                final.scipy
+                final.numpy
+                final.lmfit
+              ];
+              pythonImportsCheck = [
+                "lmfitxps"
+                "lmfitxps.models"
+              ];
             };
           };
         }
-      ).withPackages (ps: with ps; [ lmfitxps openpyxl pymatgen ase mdtraj ]);
-    in { 
+      ).withPackages (ps: with ps; [
+        numpy
+        pandas
+        lmfit
+        lmfitxps
+        openpyxl
+        pymatgen
+      ]);
+    in {
       devShells.${system}.default = pkgs.mkShell {
         packages = [ pythonEnv ];
-        shellHook = '' export PYTHONPATH="./data_processing:$PYTHONPATH" '';
+        shellHook = ''export PYTHONPATH="./data_processing''${PYTHONPATH:+:$PYTHONPATH}"'';
       };
     };
 }
