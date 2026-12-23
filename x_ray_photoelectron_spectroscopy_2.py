@@ -41,7 +41,7 @@ fitting_carbon_1s.tick_params(
     labelleft=False,
 )
 residual_carbon_1s.tick_params(left=False, labelleft=False)
-fitting_carbon_1s.set_ylabel(r'Intensity (\unit{\au})')
+fitting_carbon_1s.set_ylabel(r'Intensity (a.u.)')
 residual_carbon_1s.set_xlabel(r'Binding energy (\unit{\electronvolt})')
 residual_carbon_1s.set_ylabel(r'Residual', fontsize=10)
 fitting_carbon_1s.plot(
@@ -177,7 +177,7 @@ fitting_vanadium_2p.tick_params(
     labelleft=False,
 )
 residual_vanadium_2p.tick_params(left=False, labelleft=False)
-fitting_vanadium_2p.set_ylabel(r'Intensity (\unit{\au})')
+fitting_vanadium_2p.set_ylabel(r'Intensity (a.u.)')
 residual_vanadium_2p.set_xlabel(r'Binding energy (\unit{\electronvolt})')
 residual_vanadium_2p.set_ylabel(r'Residual', fontsize=10)
 fitting_vanadium_2p.plot(
@@ -287,7 +287,7 @@ fitting_vanadium_2p.text(
     x=center_tetravalent_vanadium,
     y=0.4,
     s=(
-        r'\Vfour~$2\mathrm{p}_{3/2}$'
+        r'\ce{V^{IV}}~$2\mathrm{p}_{3/2}$'
         '\n'
         rf'\qty{{{center_tetravalent_vanadium:.2f}}}{{\electronvolt}}'
     ),
@@ -304,7 +304,7 @@ fitting_vanadium_2p.text(
     x=center_pentavalent_vanadium_doublet,
     y=0.3,
     s=(
-        r'\Vfive~$2\mathrm{p}_{1/2}$'
+        r'\ce{V^{V}}~$2\mathrm{p}_{1/2}$'
         '\n'
         rf'\qty{{{center_pentavalent_vanadium_doublet:.2f}}}{{\electronvolt}}'
     ),

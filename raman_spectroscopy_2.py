@@ -21,7 +21,7 @@ raman_spectra.set_ylim(bottom=0, top=baseline * 1.5)
 raman_spectra.spines[['top', 'left', 'right']].set_visible(False)
 raman_spectra.tick_params(left=False, labelleft=False)
 raman_spectra.set_xlabel(r'Raman shift (\unit{\per\centi\meter})')
-raman_spectra.set_ylabel(r'Intensity (\unit{\au})')
+raman_spectra.set_ylabel(r'Intensity (a.u.)')
 raman_spectra.plot(
     experimental_raman_spectra['raman_shift'],
     experimental_raman_spectra['intensity_1'],

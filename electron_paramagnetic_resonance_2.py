@@ -23,7 +23,7 @@ resonance_spectra.set_ylim(bottom=-baseline * 1.5, top=baseline * 1.5)
 resonance_spectra.spines[['top', 'left', 'right']].set_visible(False)
 resonance_spectra.tick_params(left=False, labelleft=False)
 resonance_spectra.set_xlabel(r'Magnetic field (\unit{\milli\tesla})')
-resonance_spectra.set_ylabel(r'Intensity (\unit{\au})')
+resonance_spectra.set_ylabel(r'Intensity (a.u.)')
 resonance_spectra.plot(
     experimental_resonance_spectra['magnetic_field'],
     experimental_resonance_spectra['intensity_1'],

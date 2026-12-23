@@ -26,7 +26,7 @@ diffraction_peaks.set_ylim(bottom=0, top=baseline * 1.5)
 diffraction_peaks.spines[['top', 'left', 'right']].set_visible(False)
 diffraction_peaks.tick_params(left=False, labelleft=False)
 diffraction_peaks.set_xlabel(r'$2\theta$ (\unit{\degree})')
-diffraction_peaks.set_ylabel(r'Intensity (\unit{\au})')
+diffraction_peaks.set_ylabel(r'Intensity (a.u.)')
 diffraction_peaks.plot(
     experimental_diffraction_peaks['2theta'],
     experimental_diffraction_peaks['intensity_1'],
