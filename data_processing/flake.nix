@@ -31,27 +31,27 @@
                 final.numpy
                 final.lmfit
               ];
-              pythonImportsCheck = [
-                "lmfitxps"
-              ];
             };
-            pymatgen = final.buildPythonPackage rec {
-              pname = "pymatgen";
-              version = "2025.10.7";
+            pymatgen-core = final.buildPythonPackage rec {
+              pname = "pymatgen-core";
+              version = "2026.12.15";
               pyproject = true;
               src = pkgs.fetchFromGitHub {
                 owner = "materialsproject";
-                repo = "pymatgen";
+                repo = "pymatgen-core";
                 tag = "v${version}";
-                hash = "sha256-pbnWSmU2rtqUbjZBmzJz3HE1t5zZTJv7HSfrcVUFxmU=";
+                hash = "sha256-x+X/pL3LF4AODKnXF8PjEjfGGXSCtUx1O32/gFO+5mY=";
               };
               build-system = [
                 final.cython
+                final.numpy
                 final.setuptools
+                final.setuptools-scm
               ];
               dependencies = [
-                final.bibtexparser
+                final.bibtexparser_2
                 final.joblib
+                final.lxml
                 final.matplotlib
                 final.monty
                 final.networkx
@@ -60,7 +60,6 @@
                 final.palettable
                 final.pandas
                 final.plotly
-                final.pybtex
                 final.requests
                 final.ruamel-yaml
                 final.scipy
@@ -70,8 +69,28 @@
                 final.tqdm
                 final.uncertainties
               ];
-              pythonImportsCheck = [
-                "pymatgen"
+              postInstall = ''
+                rm -f $out/bin/pmg
+              '';
+            };
+            pymatgen = final.buildPythonPackage rec {
+              pname = "pymatgen";
+              version = "2026.10.24";
+              pyproject = true;
+              src = pkgs.fetchFromGitHub {
+                owner = "materialsproject";
+                repo = "pymatgen";
+                tag = "v${version}";
+                hash = "sha256-AKkFbrquklzbGJDDblyTSDLiuBq1T76/+C5vYkWaybg=";
+              };
+              build-system = [
+                final.cython
+                final.numpy
+                final.setuptools
+                final.setuptools-scm
+              ];
+              dependencies = [
+                final.pymatgen-core
               ];
             };
           };

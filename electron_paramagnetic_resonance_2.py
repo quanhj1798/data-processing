@@ -64,4 +64,3 @@ resonance_spectra.legend(frameon=False)
 
 # 保存图像
 figure.savefig('figure.pdf')
-matplotlib.pyplot.show()

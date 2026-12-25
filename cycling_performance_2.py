@@ -9,7 +9,7 @@ style.apply_style()
 
 # 加载数据
 electrochemical_performance = pandas.read_csv('cycling_performance.csv')
-labels = [r'\ce{V2O5.nH2O} (\qty{15}{\milli\gram\per\square\centi\meter})']
+labels = [r'\ce{V2O5.nH2O} (\qty{15}{\milli\gram\per\centi\meter\squared})']
 maximum_cycle_number = electrochemical_performance['cycle_number'].max()
 
 # 绘图
@@ -25,7 +25,7 @@ cycling_performance.set_xlabel(r'Cycle number')
 cycling_performance.set_ylabel(
     (
         r'Areal discharge capacity '
-        r'(\unit{\milli\ampere\hour\per\square\centi\meter})'
+        r'(\unit{\milli\ampere\hour\per\centi\meter\squared})'
     ),
     fontsize=10,
 )
@@ -75,4 +75,3 @@ cycling_performance.text(
 
 # 保存图像
 figure.savefig('figure.pdf')
-matplotlib.pyplot.show()

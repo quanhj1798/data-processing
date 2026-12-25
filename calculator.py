@@ -3,14 +3,15 @@ import decimal
 
 
 decimal.getcontext().prec = 28
+
 # 换算常量
-conversion_factor_atomic_unit_to_electron_volt = decimal.Decimal(
+CONVERSION_FACTOR_ATOMIC_UNIT_TO_ELECTRON_VOLT = decimal.Decimal(
     '2.72113838565563E+01'
 )
-conversion_factor_atomic_unit_to_wavenumber = decimal.Decimal(
+CONVERSION_FACTOR_ATOMIC_UNIT_TO_WAVENUMBER = decimal.Decimal(
     '2.19474631370540E+05'
 )
-conversion_factor_atomic_unit_to_kilojoule_per_mole = decimal.Decimal(
+CONVERSION_FACTOR_ATOMIC_UNIT_TO_KILOJOULE_PER_MOLE = decimal.Decimal(
     '2.62549961709828E+03'
 )
 

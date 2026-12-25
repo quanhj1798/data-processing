@@ -31,7 +31,6 @@ def apply_style():
         'ytick.color': ColorPalette.gray,
         'ytick.labelsize': 10,
         'ytick.labelcolor': ColorPalette.black,
-        'figure.dpi': 100,
         'savefig.dpi': 600,
         'text.usetex': True,
         'font.size': 12,

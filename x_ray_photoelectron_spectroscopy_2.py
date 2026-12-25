@@ -317,4 +317,3 @@ fitting_vanadium_2p.text(
 # 保存图像
 figure_carbon_1s.savefig('figure_carbon_1s.pdf')
 figure_vanadium_2p.savefig('figure_vanadium_2p.pdf')
-matplotlib.pyplot.show()

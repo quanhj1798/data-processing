@@ -92,4 +92,3 @@ raman_spectra.text(
 
 # 保存图像
 figure.savefig('figure.pdf')
-matplotlib.pyplot.show()

@@ -59,4 +59,3 @@ voltammetry_curves.legend(frameon=False)
 
 # 保存图像
 figure.savefig('figure.pdf')
-matplotlib.pyplot.show()
